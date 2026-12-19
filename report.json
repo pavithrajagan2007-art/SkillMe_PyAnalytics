@@ -1,157 +1,188 @@
 {
-    "total_records": 24,
-    "total_expenditure": 3573.0,
+    "total_records": 25,
+    "total_expenditure": 3723.0,
     "category_summary": {
-        "Food": 954.0,
-        "Transport": 280.0,
-        "Education": 1100.0,
+        "Food": 1104.0,
         "Shopping": 940.0,
+        "Education": 1100.0,
+        "Transport": 280.0,
         "Entertainment": 299.0
     },
     "expenses": [
         {
-            "date": "2026-12-01",
+            "id": 24,
+            "date": "2026-12-25",
             "category": "Food",
-            "description": "Breakfast",
-            "amount": 80.0
+            "description": "Pasta",
+            "amount": 99.0
         },
         {
-            "date": "2026-12-01",
-            "category": "Transport",
-            "description": "Bus fare",
-            "amount": 30.0
-        },
-        {
-            "date": "2026-12-02",
-            "category": "Education",
-            "description": "Python book",
-            "amount": 350.0
-        },
-        {
-            "date": "2026-12-02",
+            "id": 25,
+            "date": "2026-12-19",
             "category": "Food",
-            "description": "Lunch",
-            "amount": 120.0
-        },
-        {
-            "date": "2026-12-03",
-            "category": "Shopping",
-            "description": "Notebook",
-            "amount": 90.0
-        },
-        {
-            "date": "2026-12-03",
-            "category": "Transport",
-            "description": "Auto fare",
-            "amount": 100.0
-        },
-        {
-            "date": "2026-12-04",
-            "category": "Entertainment",
-            "description": "Movie ticket",
+            "description": "Test Dinner",
             "amount": 150.0
         },
         {
-            "date": "2026-12-04",
-            "category": "Food",
-            "description": "Dinner",
-            "amount": 180.0
-        },
-        {
-            "date": "2026-12-05",
-            "category": "Education",
-            "description": "Pen drive",
-            "amount": 250.0
-        },
-        {
-            "date": "2026-12-05",
-            "category": "Shopping",
-            "description": "Headphones",
-            "amount": 400.0
-        },
-        {
-            "date": "2026-12-06",
-            "category": "Food",
-            "description": "Snacks",
-            "amount": 60.0
-        },
-        {
-            "date": "2026-12-06",
-            "category": "Transport",
-            "description": "Bus fare",
-            "amount": 30.0
-        },
-        {
-            "date": "2026-12-07",
-            "category": "Education",
-            "description": "Online course",
-            "amount": 300.0
-        },
-        {
-            "date": "2026-12-07",
-            "category": "Shopping",
-            "description": "Water bottle",
-            "amount": 100.0
-        },
-        {
-            "date": "2026-12-08",
-            "category": "Entertainment",
-            "description": "Music subscription",
-            "amount": 149.0
-        },
-        {
-            "date": "2026-12-08",
-            "category": "Food",
-            "description": "Breakfast",
-            "amount": 70.0
-        },
-        {
-            "date": "2026-12-09",
-            "category": "Transport",
-            "description": "Train ticket",
-            "amount": 120.0
-        },
-        {
-            "date": "2026-12-09",
-            "category": "Education",
-            "description": "Practical record",
-            "amount": 200.0
-        },
-        {
-            "date": "2026-12-10",
-            "category": "Food",
-            "description": "Lunch",
-            "amount": 110.0
-        },
-        {
-            "date": "2026-12-10",
-            "category": "Shopping",
-            "description": "Bag",
-            "amount": 350.0
-        },
-        {
-            "date": "2026-12-11",
-            "category": "Food",
-            "description": "Evening snacks",
-            "amount": 50.0
-        },
-        {
+            "id": 22,
             "date": "2026-12-12",
             "category": "Food",
             "description": "Test expense",
             "amount": 100.0
         },
         {
+            "id": 21,
+            "date": "2026-12-11",
+            "category": "Food",
+            "description": "Evening snacks",
+            "amount": 50.0
+        },
+        {
+            "id": 23,
             "date": "2026-12-10",
             "category": "Food",
             "description": "Noodles",
             "amount": 85.0
         },
         {
-            "date": "2026-12-25",
+            "id": 20,
+            "date": "2026-12-10",
+            "category": "Shopping",
+            "description": "Bag",
+            "amount": 350.0
+        },
+        {
+            "id": 19,
+            "date": "2026-12-10",
             "category": "Food",
-            "description": "Pasta",
-            "amount": 99.0
+            "description": "Lunch",
+            "amount": 110.0
+        },
+        {
+            "id": 18,
+            "date": "2026-12-09",
+            "category": "Education",
+            "description": "Practical record",
+            "amount": 200.0
+        },
+        {
+            "id": 17,
+            "date": "2026-12-09",
+            "category": "Transport",
+            "description": "Train ticket",
+            "amount": 120.0
+        },
+        {
+            "id": 16,
+            "date": "2026-12-08",
+            "category": "Food",
+            "description": "Breakfast",
+            "amount": 70.0
+        },
+        {
+            "id": 15,
+            "date": "2026-12-08",
+            "category": "Entertainment",
+            "description": "Music subscription",
+            "amount": 149.0
+        },
+        {
+            "id": 14,
+            "date": "2026-12-07",
+            "category": "Shopping",
+            "description": "Water bottle",
+            "amount": 100.0
+        },
+        {
+            "id": 13,
+            "date": "2026-12-07",
+            "category": "Education",
+            "description": "Online course",
+            "amount": 300.0
+        },
+        {
+            "id": 12,
+            "date": "2026-12-06",
+            "category": "Transport",
+            "description": "Bus fare",
+            "amount": 30.0
+        },
+        {
+            "id": 11,
+            "date": "2026-12-06",
+            "category": "Food",
+            "description": "Snacks",
+            "amount": 60.0
+        },
+        {
+            "id": 10,
+            "date": "2026-12-05",
+            "category": "Shopping",
+            "description": "Headphones",
+            "amount": 400.0
+        },
+        {
+            "id": 9,
+            "date": "2026-12-05",
+            "category": "Education",
+            "description": "Pen drive",
+            "amount": 250.0
+        },
+        {
+            "id": 8,
+            "date": "2026-12-04",
+            "category": "Food",
+            "description": "Dinner",
+            "amount": 180.0
+        },
+        {
+            "id": 7,
+            "date": "2026-12-04",
+            "category": "Entertainment",
+            "description": "Movie ticket",
+            "amount": 150.0
+        },
+        {
+            "id": 6,
+            "date": "2026-12-03",
+            "category": "Transport",
+            "description": "Auto fare",
+            "amount": 100.0
+        },
+        {
+            "id": 5,
+            "date": "2026-12-03",
+            "category": "Shopping",
+            "description": "Notebook",
+            "amount": 90.0
+        },
+        {
+            "id": 4,
+            "date": "2026-12-02",
+            "category": "Food",
+            "description": "Lunch",
+            "amount": 120.0
+        },
+        {
+            "id": 3,
+            "date": "2026-12-02",
+            "category": "Education",
+            "description": "Python book",
+            "amount": 350.0
+        },
+        {
+            "id": 2,
+            "date": "2026-12-01",
+            "category": "Transport",
+            "description": "Bus fare",
+            "amount": 30.0
+        },
+        {
+            "id": 1,
+            "date": "2026-12-01",
+            "category": "Food",
+            "description": "Breakfast",
+            "amount": 80.0
         }
     ]
 }
