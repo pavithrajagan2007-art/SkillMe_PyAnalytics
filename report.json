@@ -1,8 +1,8 @@
 {
-    "total_records": 23,
-    "total_expenditure": 3474.0,
+    "total_records": 24,
+    "total_expenditure": 3573.0,
     "category_summary": {
-        "Food": 855.0,
+        "Food": 954.0,
         "Transport": 280.0,
         "Education": 1100.0,
         "Shopping": 940.0,
@@ -146,6 +146,12 @@
             "category": "Food",
             "description": "Noodles",
             "amount": 85.0
+        },
+        {
+            "date": "2026-12-25",
+            "category": "Food",
+            "description": "Pasta",
+            "amount": 99.0
         }
     ]
 }
