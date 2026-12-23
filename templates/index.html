@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyAnalytics Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #263238;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card, .section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .card h3 {
+            color: #607d8b;
+            margin-top: 0;
+        }
+
+        .card p {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            padding: 11px;
+            margin: 7px 5px 7px 0;
+            border: 1px solid #ccd3dc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2878c8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #195c9c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e9ef;
+        }
+
+        th {
+            background: #edf2f8;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .success {
+            background: #d9f5e2;
+            color: #176b35;
+        }
+
+        .error {
+            background: #ffe0e0;
+            color: #a32222;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>PyAnalytics</h1>
+        <p>Expense Tracking and Data Processing Dashboard</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p>₹{{ "%.2f"|format(total) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Records</h3>
+            <p>{{ expenses|length }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Expense</h3>
+            <p>
+                {% if biggest %}
+                    ₹{{ "%.2f"|format(biggest[4]) }}
+                {% else %}
+                    ₹0.00
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Add New Expense</h2>
+
+        <form action="{{ url_for('add') }}" method="POST">
+            <input type="date" name="date" required>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Food</option>
+                <option>Education</option>
+                <option>Shopping</option>
+                <option>Transport</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" name="description"
+                   placeholder="Description" required>
+
+            <input type="number" name="amount"
+                   placeholder="Amount" min="0" step="0.01" required>
+
+            <button type="submit">Add Expense</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Category Summary</h2>
+
+        {% if categories %}
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Amount</th>
+                </tr>
+
+                {% for category, amount in categories.items() %}
+                <tr>
+                    <td>{{ category }}</td>
+                    <td>₹{{ "%.2f"|format(amount) }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No category data available.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>All Expenses</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                </tr>
+
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense[1] }}</td>
+                    <td>{{ expense[2] }}</td>
+                    <td>{{ expense[3] }}</td>
+                    <td>₹{{ "%.2f"|format(expense[4]) }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

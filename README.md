@@ -157,3 +157,33 @@ Developed as part of my **SkillMe Remote Python Engineering Internship**.
 **Project:** PyAnalytics – Local Automation & Data Processing Hub
 
 **GitHub:** https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics
+
+
+
+
+## Week 4 – Flask Web Dashboard
+
+### Features
+- Developed a web-based dashboard using Flask.
+- Integrated the existing SQLite database.
+- Displayed total expenses and category-wise summaries.
+- Added new expenses through a web form.
+- Implemented input validation and error messages.
+- Verified database persistence after refreshing the dashboard.
+
+### Automated Testing
+Created four automated tests using Python unittest:
+1. Dashboard loading.
+2. Adding a new expense.
+3. Missing field validation.
+4. Negative amount validation.
+
+All four tests passed successfully.
+
+### Technologies Used
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- unittest

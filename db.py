@@ -1,4 +1,4 @@
-
+from contextlib import contextmanager
 import sqlite3
 import os
 
@@ -6,10 +6,21 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "data", "expenses.db")
 
 
+
+@contextmanager
 def get_connection():
-    """Connect to the SQLite database."""
     os.makedirs(os.path.dirname(DB_FILE), exist_ok=True)
-    return sqlite3.connect(DB_FILE)
+    connection = sqlite3.connect(DB_FILE)
+
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
 
 
 def init_db():
