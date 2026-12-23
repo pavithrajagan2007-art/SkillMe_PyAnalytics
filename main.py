@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import os
@@ -138,7 +139,6 @@ def biggest_command():
 def search_command(keyword):
     try:
         expenses = db.get_all_expenses()
-
         keyword = keyword.strip().lower()
 
         results = [
@@ -198,15 +198,77 @@ def export_command():
         print("Could not export report:", error)
 
 
+def menu():
+    while True:
+        print("\n")
+        print("=" * 50)
+        print("       PyAnalytics - Expense Tracker")
+        print("=" * 50)
+        print("1. Show All Expenses")
+        print("2. Show Total and Category Summary")
+        print("3. Show Biggest Expense")
+        print("4. Add New Expense")
+        print("5. Search Expenses")
+        print("6. Export Report to JSON")
+        print("7. Import CSV into SQLite")
+        print("8. Monthly Expense Summary")
+        print("9. Exit")
+        print("=" * 50)
+
+        choice = input("Enter your choice (1-9): ").strip()
+
+        if choice == "1":
+            show_command()
+
+        elif choice == "2":
+            summary_command()
+
+        elif choice == "3":
+            biggest_command()
+
+        elif choice == "4":
+            add_command()
+
+        elif choice == "5":
+            keyword = input("Enter category or description to search: ")
+            search_command(keyword)
+
+        elif choice == "6":
+            export_command()
+
+        elif choice == "7":
+            file_path = input(
+                "Enter CSV file path (press Enter for data/expenses.csv): "
+            ).strip()
+
+            if not file_path:
+                file_path = os.path.join(
+                    os.path.dirname(os.path.abspath(__file__)),
+                    "data",
+                    "expenses.csv"
+                )
+
+            import_command(file_path)
+
+        elif choice == "8":
+            month = input("Enter month (YYYY-MM): ").strip()
+            summary_command(month)
+
+        elif choice == "9":
+            print("\nThank you for using PyAnalytics!")
+            print("Goodbye!")
+            break
+
+        else:
+            print("\nInvalid choice! Please enter a number between 1 and 9.")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="PyAnalytics - Local Automation & Data Processing Hub"
     )
 
-    subparsers = parser.add_subparsers(
-        dest="command",
-        required=True
-    )
+    subparsers = parser.add_subparsers(dest="command")
 
     import_parser = subparsers.add_parser(
         "import",
@@ -239,7 +301,10 @@ def main():
     try:
         db.init_db()
 
-        if args.command == "import":
+        if args.command is None:
+            menu()
+
+        elif args.command == "import":
             import_command(args.file)
 
         elif args.command == "add":

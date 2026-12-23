@@ -1,215 +1,159 @@
 # PyAnalytics – Local Automation & Data Processing Hub
 
-PyAnalytics is a Python-based expense tracking and data processing application developed as part of the SkillMe internship program.
+A Python-based expense tracking and data processing project developed during my SkillMe remote Python internship.
 
-The project is developed incrementally across weekly tasks, starting with basic CSV processing and progressing towards structured database management and web-based analytics.
+PyAnalytics started as a simple CSV expense analyzer and gradually evolved into a modular expense management application with SQLite database integration, reporting, and an interactive menu.
 
-## Project Progress
+## Features
 
-### Week 1 – CSV Reading and Expense Analysis
-
-**Features implemented:**
-- Read expense records from a CSV file.
+- Read and process expense records from CSV files.
 - Display all expense records.
-- Calculate total expenditure.
-- Generate category-wise summaries.
+- Calculate total expenditure and category-wise summaries.
 - Identify the biggest expense.
-- Interactive menu-driven application.
+- Add new expenses with validation.
+- Search expenses by category or description.
+- Export expense reports to JSON.
+- Store and retrieve records using SQLite.
+- Prevent duplicate records during CSV import.
+- Generate monthly expense summaries.
+- Interactive menu and command-line interface.
 
-**Week 1 Screenshots**
+## Technologies Used
 
-![Week 1 Menu and Expenses](screenshots/Week1_01_Menu_and_Expenses.png)
-
-![Week 1 Expense Summary](screenshots/Week1_02_Expense_Summary.png)
-
-![Week 1 Biggest Expense](screenshots/Week1_03_Biggest_Expense.png)
-
-### Week 2 – Classes, Modules and Clean Data
-
-**Features implemented:**
-- Created reusable `Expense` and `ExpenseTracker` classes.
-- Separated application logic into Python modules.
-- Added new expense records.
-- Implemented case-insensitive expense searching.
-- Added input validation and data cleaning.
-- Detects and skips invalid CSV records.
-- Saves new expenses to CSV files.
-- Generates detailed JSON reports.
-
-**Week 2 Screenshots**
-
-![Week 2 Menu and Expenses](screenshots/Week2_01_Menu_and_All_Expenses.png)
-
-![Week 2 Expense Summary](screenshots/Week2_02_Total_and_Category_Summary.png)
-
-![Week 2 Add Expense](screenshots/Week2_03_Biggest_Expense_and_Add_Expense.png)
-
-![Week 2 Search](screenshots/Week2_04_Search_Expenses.png)
-
-![Week 2 JSON Export](screenshots/Week2_05_JSON_Export_and_Exit.png)
-
-### Week 3 – SQLite Database and Command-Line Interface
-
-**Features implemented:**
-- Integrated SQLite database using Python's built-in `sqlite3` module.
-- Created an expenses table to store expense records.
-- Imported cleaned CSV records into the SQLite database.
-- Prevented duplicate records during repeated imports.
-- Added new expenses directly to the database.
-- Retrieved and displayed stored expense records.
-- Generated category-wise summaries using SQL `GROUP BY`.
-- Added monthly expense summaries using the `--month` option.
-- Implemented command-line subcommands using `argparse`.
-- Added expense searching and JSON report export using database records.
-- Implemented friendly error messages for missing files and invalid inputs.
+- Python
+- SQLite
+- CSV
+- JSON
+- Argparse
+- Git and GitHub
+- Visual Studio Code
 
 ## Project Structure
 
 ```text
 SkillMe_PyAnalytics/
 │
-├── data/
-│   ├── expenses.csv
-│   └── expenses.db
-│
-├── screenshots/
-│   ├── Week1_01_Menu_and_Expenses.png
-│   ├── Week1_02_Expense_Summary.png
-│   ├── Week1_03_Biggest_Expense.png
-│   ├── Week2_01_Menu_and_All_Expenses.png
-│   ├── Week2_02_Total_and_Category_Summary.png
-│   ├── Week2_03_Biggest_Expense_and_Add_Expense.png
-│   ├── Week2_04_Search_Expenses.png
-│   └── Week2_05_JSON_Export_and_Exit.png
-│
 ├── main.py
 ├── tracker.py
 ├── storage.py
 ├── db.py
 ├── report.json
-├── .gitignore
-└── README.md
+├── README.md
+│
+├── data/
+│   ├── expenses.csv
+│   └── expenses.db
+│
+└── screenshots/
+    ├── Week1_01_Menu_and_Expenses.png
+    ├── Week1_02_Expense_Summary.png
+    ├── Week1_03_Biggest_Expense.png
+    ├── Week2_01_Menu_and_All_Expenses.png
+    ├── Week2_02_Total_and_Category_Summary.png
+    ├── Week2_03_Biggest_Expense_and_Add_Expense.png
+    ├── Week2_04_Search_Expenses.png
+    ├── Week2_05_JSON_Export_and_Exit.png
+    ├── Week3_01_SQLite_Expense_Summary.png
+    ├── Week3_02_Monthly_Expense_Summary.png
+    ├── Week3_03_SQLite_Database_Records.png
+    ├── Week3_04_CSV_Import_and_Duplicate_Prevention.png
+    ├── Week3_05_CLI_Commands_and_Help.png
+    ├── Week3_06_Error_Handling.png
+    └── Week3_07_SQLite_JSON_Export.png
 ```
-
-## Technologies Used
-
-- Python 3
-- SQLite Database
-- SQL
-- CSV and JSON modules
-- Object-Oriented Programming
-- File Handling
-- Exception Handling
-- Argparse
-- VS Code
-- Git and GitHub
-
-## Installation and Setup
-
-1. Install Python 3.
-2. Clone or download the repository.
-3. Open the project folder in VS Code or a terminal.
-4. No external Python packages are required for the command-line application.
 
 ## How to Run
 
-Import the CSV expense records into the SQLite database:
+Clone the repository:
 
 ```bash
-python main.py import data/expenses.csv
+git clone https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics.git
+cd SkillMe_PyAnalytics
 ```
 
-## Available Command-Line Operations
-
-### 1. Import Expenses
-
-Import records from a CSV file into SQLite.
+Run the application:
 
 ```bash
-python main.py import data/expenses.csv
+python main.py
 ```
 
-### 2. Add a New Expense
+The interactive menu will appear.
 
-Add a new expense to the database.
+## Interactive Menu
 
-```bash
-python main.py add
-```
+The application provides the following options:
 
-### 3. Show All Expenses
+1. Show All Expenses
+2. Show Total and Category Summary
+3. Show Biggest Expense
+4. Add New Expense
+5. Search Expenses
+6. Export Report to JSON
+7. Import CSV into SQLite
+8. Monthly Expense Summary
+9. Exit
 
-Display all stored expense records.
+## Command-Line Interface
+
+The application also supports individual commands:
 
 ```bash
 python main.py show
-```
-
-### 4. Show Biggest Expense
-
-Display the highest-value expense.
-
-```bash
-python main.py biggest
-```
-
-### 5. Generate Expense Summary
-
-Display total expenditure and category-wise totals.
-
-```bash
 python main.py summary
-```
-
-### 6. Generate Monthly Summary
-
-Display the expense summary for a particular month.
-
-```bash
+python main.py biggest
+python main.py add
+python main.py search Food
+python main.py export
+python main.py import data/expenses.csv
 python main.py summary --month 2026-12
 ```
 
-### 7. Search Expenses
+## Weekly Progress
 
-Search for expenses by category or description.
+### Week 1 – CSV Reading and Expense Summary
 
-```bash
-python main.py search Food
-```
+- Read expense records from a CSV file.
+- Displayed all expense records.
+- Calculated total and category-wise expenditure.
+- Identified the biggest expense.
+- Created a menu-driven Python application.
 
-### 8. Export JSON Report
+### Week 2 – Classes, Modules and Clean Data
 
-Export expense information and summary data to `report.json`.
+- Applied object-oriented programming using Python classes.
+- Separated the project into reusable modules.
+- Added new expense functionality.
+- Implemented expense searching and validation.
+- Added JSON report generation.
 
-```bash
-python main.py export
-```
+### Week 3 – SQLite Database Integration and Error Handling
 
-### 9. Display Help
-
-View all available commands and their descriptions.
-
-```bash
-python main.py --help
-```
+- Integrated an SQLite database.
+- Imported CSV records into SQLite.
+- Implemented duplicate prevention.
+- Added SQL-based monthly and category summaries.
+- Implemented command-line arguments using argparse.
+- Added error handling for invalid inputs and missing files.
+- Exported database records into JSON.
+- Added an interactive menu while retaining CLI functionality.
 
 ## Learning Outcomes
 
-- Python functions, classes and objects.
-- Modular programming.
-- CSV and JSON file processing.
-- Data cleaning and validation.
-- SQLite database operations.
-- SQL queries and data aggregation.
+Through this project, I practised:
+
+- Python programming and file handling.
+- Object-oriented programming.
+- Modular code organization.
+- Data validation and error handling.
+- SQL and SQLite database operations.
 - Command-line application development.
-- Exception handling.
+- JSON data processing.
 - Git and GitHub version control.
 
-## Future Development
+## Internship
 
-The next development phase will introduce a Flask-based web dashboard, automated testing using pytest, and an improved user interface for expense analytics.
+Developed as part of my **SkillMe Remote Python Engineering Internship**.
 
----
+**Project:** PyAnalytics – Local Automation & Data Processing Hub
 
-**Project:** PyAnalytics – Local Automation & Data Processing Hub  
-**Internship:** SkillMe
+**GitHub:** https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics
