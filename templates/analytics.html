@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyAnalytics | Analytics</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --navy: #14243a;
+            --navy-light: #203651;
+            --blue: #4776e6;
+            --blue-soft: #edf2ff;
+            --bg: #f5f7fb;
+            --text: #1d2939;
+            --muted: #8290a3;
+            --border: #e9edf3;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 245px;
+            padding: 30px 19px;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 48px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #628bff, #4164d8);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font: 800 19px 'Manrope', sans-serif;
+        }
+
+        .brand small {
+            display: block;
+            color: #a9b8ca;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            margin-top: 2px;
+        }
+
+        .nav-label {
+            color: #8295ac;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 13px;
+            margin-bottom: 13px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            color: #bdc9d8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--navy-light);
+            color: white;
+        }
+
+        .nav-link.active {
+            box-shadow: inset 3px 0 #7295ff;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 17px;
+            border: 1px solid #33475e;
+            border-radius: 12px;
+            color: #b9c7d7;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .sidebar-bottom strong {
+            color: white;
+            display: block;
+            font-size: 12px;
+        }
+
+        .main {
+            margin-left: 245px;
+            padding: 34px 42px 50px;
+            max-width: 1650px;
+        }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font: 800 27px 'Manrope', sans-serif;
+            margin: 0 0 6px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card, .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 8px 28px rgba(31, 48, 75, .045);
+        }
+
+        .stat-card { padding: 21px; }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font: 800 23px 'Manrope', sans-serif;
+            margin-top: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            padding: 23px;
+            min-width: 0;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            font: 700 15px 'Manrope', sans-serif;
+            margin: 0;
+        }
+
+        .panel-heading span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 290px;
+            width: 100%;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .insight {
+            padding: 21px;
+            background: linear-gradient(135deg, #ffffff, #f7f9ff);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .insight-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .insight-value {
+            font: 800 19px 'Manrope', sans-serif;
+            margin-top: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .insight-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--muted);
+            padding: 40px 15px;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #9aa5b4;
+            font-size: 10px;
+            padding: 30px 0 0;
+        }
+
+        @media (max-width: 1050px) {
+            .main { padding: 28px 24px; }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                padding: 17px;
+            }
+
+            .brand { margin-bottom: 18px; }
+            .nav-label, .sidebar-bottom { display: none; }
+
+            .sidebar nav {
+                display: flex;
+                gap: 5px;
+                overflow-x: auto;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+                font-size: 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px 15px;
+            }
+
+            .stats { grid-template-columns: 1fr; }
+            .insights-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+            <div class="brand-name">PyAnalytics</div>
+            <small>EXPENSE INTELLIGENCE</small>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+        <a class="nav-link" href="{{ url_for('dashboard') }}">
+            <span class="nav-icon">▦</span> Overview
+        </a>
+
+        <a class="nav-link" href="{{ url_for('expenses_page') }}">
+            <span class="nav-icon">⇄</span> Transactions
+        </a>
+
+        <a class="nav-link" href="{{ url_for('dashboard') }}#add-expense">
+            <span class="nav-icon">＋</span> Add Expense
+        </a>
+
+        <a class="nav-link active" href="{{ url_for('analytics_page') }}">
+            <span class="nav-icon">▤</span> Analytics
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <strong>PyAnalytics v2.0</strong>
+        Your personal expense intelligence workspace.
+        <br>Powered by Python & SQLite.
+    </div>
+</aside>
+
+
+<main class="main">
+
+    <div class="eyebrow">FINANCIAL INSIGHTS</div>
+    <h1>Analytics & Reports</h1>
+    <p class="subtitle">
+        Understand your spending patterns through visual reports and insights.
+    </p>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-label">TOTAL SPENDING</div>
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(total) }}
+            </div>
+            <div class="stat-note">Across all recorded expenses</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">AVERAGE EXPENSE</div>
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(average_expense) }}
+            </div>
+            <div class="stat-note">Average amount per transaction</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">TOTAL TRANSACTIONS</div>
+            <div class="stat-value">{{ expenses|length }}</div>
+            <div class="stat-note">Records stored in your database</div>
+        </div>
+
+    </section>
+
+
+    {% if expenses %}
+
+    <section class="charts-grid">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Monthly Spending Trend</h2>
+                <span>Month-wise comparison</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Category Distribution</h2>
+                <span>Spending by category</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Financial Insights</h2>
+            <span>Based on your recorded data</span>
+        </div>
+
+        <div class="insights-grid">
+
+            <div class="insight">
+                <div class="insight-label">HIGHEST SPENDING CATEGORY</div>
+
+                <div class="insight-value">
+                    {% if highest_category %}
+                        {{ highest_category[0] }}
+                    {% else %}
+                        Not available
+                    {% endif %}
+                </div>
+
+                <div class="insight-note">
+                    {% if highest_category %}
+                        ₹{{ "%.2f"|format(highest_category[1]) }} spent
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="insight">
+                <div class="insight-label">LARGEST SINGLE EXPENSE</div>
+
+                <div class="insight-value">
+                    {% if biggest %}
+                        ₹{{ "%.2f"|format(biggest[4]) }}
+                    {% else %}
+                        ₹0.00
+                    {% endif %}
+                </div>
+
+                <div class="insight-note">
+                    {% if biggest %}
+                        {{ biggest[3] }}
+                    {% else %}
+                        No expenses available
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    {% else %}
+
+    <div class="panel empty">
+        No expense records are available yet.
+        Add expenses to generate your analytics.
+    </div>
+
+    {% endif %}
+
+
+    <div class="footer">
+        PyAnalytics · Local Automation & Data Processing Hub
+        · Built with Python, Flask & SQLite
+    </div>
+
+</main>
+
+
+{% if expenses %}
+<script>
+    const monthLabels = {{ month_labels|tojson }};
+    const monthValues = {{ month_values|tojson }};
+
+    const categoryLabels = {{ category_labels|tojson }};
+    const categoryValues = {{ category_values|tojson }};
+
+    if (typeof Chart !== "undefined") {
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "line",
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: "Monthly Spending (₹)",
+                    data: monthValues,
+                    borderColor: "#4776e6",
+                    backgroundColor: "rgba(71, 118, 230, 0.12)",
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 4,
+                    pointBackgroundColor: "#4776e6"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("categoryChart"), {
+            type: "doughnut",
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    data: categoryValues,
+                    backgroundColor: [
+                        "#4776e6",
+                        "#18a889",
+                        "#f0a34a",
+                        "#8b70d6",
+                        "#e16c86",
+                        "#53a9c7",
+                        "#9ba6b5"
+                    ],
+                    borderWidth: 2,
+                    borderColor: "#ffffff"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endif %}
+
+</body>
+</html>

@@ -1,30 +1,50 @@
 # PyAnalytics – Local Automation & Data Processing Hub
 
-A Python-based expense tracking and data processing project developed during my SkillMe remote Python internship.
+A Python-based expense tracking and data processing application developed as part of my SkillMe Remote Python Engineering Internship.
 
-PyAnalytics started as a simple CSV expense analyzer and gradually evolved into a modular expense management application with SQLite database integration, reporting, and an interactive menu.
+PyAnalytics evolved from a basic CSV expense analyzer into a modular expense management application with SQLite database integration, command-line operations, automated testing, and a professional Flask web dashboard.
 
 ## Features
 
+### Expense Management
 - Read and process expense records from CSV files.
 - Display all expense records.
 - Calculate total expenditure and category-wise summaries.
 - Identify the biggest expense.
-- Add new expenses with validation.
+- Add new expenses with input validation.
 - Search expenses by category or description.
 - Export expense reports to JSON.
 - Store and retrieve records using SQLite.
 - Prevent duplicate records during CSV import.
 - Generate monthly expense summaries.
-- Interactive menu and command-line interface.
+
+### Web Dashboard
+- Professional, responsive dashboard built with Flask.
+- Financial overview with total spending and transaction count.
+- Recent transaction display.
+- Separate Transactions page with search and category/month filters.
+- Add new expenses through a web form.
+- Export filtered transactions to CSV.
+- Analytics page with monthly spending trends.
+- Category distribution chart.
+- Financial insights and spending summaries.
+
+### Automated Testing
+- Automated testing using pytest.
+- Temporary SQLite databases for test isolation.
+- Tests for dashboard loading, adding expenses, input validation, analytics, and month filtering.
 
 ## Technologies Used
 
-- Python
+- Python 3.14
+- Flask
 - SQLite
-- CSV
-- JSON
+- HTML and CSS
+- JavaScript
+- Chart.js
+- CSV and JSON
 - Argparse
+- Pytest
 - Git and GitHub
 - Visual Studio Code
 
@@ -33,10 +53,12 @@ PyAnalytics started as a simple CSV expense analyzer and gradually evolved into 
 ```text
 SkillMe_PyAnalytics/
 │
+├── app.py
 ├── main.py
 ├── tracker.py
 ├── storage.py
 ├── db.py
+├── requirements.txt
 ├── report.json
 ├── README.md
 │
@@ -44,68 +66,66 @@ SkillMe_PyAnalytics/
 │   ├── expenses.csv
 │   └── expenses.db
 │
+├── templates/
+│   ├── index.html
+│   ├── expenses.html
+│   └── analytics.html
+│
+├── tests/
+│   └── test_app.py
+│
 └── screenshots/
-    ├── Week1_01_Menu_and_Expenses.png
-    ├── Week1_02_Expense_Summary.png
-    ├── Week1_03_Biggest_Expense.png
-    ├── Week2_01_Menu_and_All_Expenses.png
-    ├── Week2_02_Total_and_Category_Summary.png
-    ├── Week2_03_Biggest_Expense_and_Add_Expense.png
-    ├── Week2_04_Search_Expenses.png
-    ├── Week2_05_JSON_Export_and_Exit.png
-    ├── Week3_01_SQLite_Expense_Summary.png
-    ├── Week3_02_Monthly_Expense_Summary.png
-    ├── Week3_03_SQLite_Database_Records.png
-    ├── Week3_04_CSV_Import_and_Duplicate_Prevention.png
-    ├── Week3_05_CLI_Commands_and_Help.png
-    ├── Week3_06_Error_Handling.png
-    └── Week3_07_SQLite_JSON_Export.png
 ```
 
-## How to Run
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics.git
 cd SkillMe_PyAnalytics
 ```
 
-Run the application:
+### 2. Install dependencies
 
 ```bash
-python main.py
+pip install -r requirements.txt
 ```
 
-The interactive menu will appear.
+### 3. Run the command-line application
 
-## Interactive Menu
+```bash
+python main.py --help
+```
 
-The application provides the following options:
-
-1. Show All Expenses
-2. Show Total and Category Summary
-3. Show Biggest Expense
-4. Add New Expense
-5. Search Expenses
-6. Export Report to JSON
-7. Import CSV into SQLite
-8. Monthly Expense Summary
-9. Exit
-
-## Command-Line Interface
-
-The application also supports individual commands:
+Examples:
 
 ```bash
 python main.py show
 python main.py summary
 python main.py biggest
-python main.py add
 python main.py search Food
 python main.py export
 python main.py import data/expenses.csv
 python main.py summary --month 2026-12
+```
+
+### 4. Run the Flask web application
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+### 5. Run automated tests
+
+```bash
+python -m pytest -v
 ```
 
 ## Weekly Progress
@@ -131,15 +151,38 @@ python main.py summary --month 2026-12
 - Integrated an SQLite database.
 - Imported CSV records into SQLite.
 - Implemented duplicate prevention.
-- Added SQL-based monthly and category summaries.
+- Added monthly and category-wise summaries.
 - Implemented command-line arguments using argparse.
 - Added error handling for invalid inputs and missing files.
 - Exported database records into JSON.
-- Added an interactive menu while retaining CLI functionality.
+
+### Week 4 – Flask Web Dashboard and Automated Testing
+
+- Developed a professional web dashboard using Flask.
+- Integrated the existing SQLite database.
+- Displayed financial summaries and recent transactions.
+- Created a separate Transactions page.
+- Implemented search and category/month filters.
+- Added expense entry through a web form.
+- Implemented CSV export for filtered transactions.
+- Developed an Analytics page with monthly spending and category charts.
+- Added financial insights and spending summaries.
+- Created automated tests using pytest.
+
+**Automated Testing Results**
+
+All six tests passed successfully:
+
+1. Dashboard loading.
+2. Adding a new expense.
+3. Missing field validation.
+4. Negative amount validation.
+5. Analytics page loading.
+6. Month filtering.
 
 ## Learning Outcomes
 
-Through this project, I practised:
+Through this project, I gained practical experience in:
 
 - Python programming and file handling.
 - Object-oriented programming.
@@ -147,43 +190,22 @@ Through this project, I practised:
 - Data validation and error handling.
 - SQL and SQLite database operations.
 - Command-line application development.
-- JSON data processing.
+- Flask web application development.
+- HTML, CSS, and dashboard design.
+- Data visualization using Chart.js.
+- Automated testing using pytest.
 - Git and GitHub version control.
+
+## Screenshots
+
+Project screenshots are organized in the `screenshots/` directory.
+
+Screenshots covering the CSV analysis, expense summaries, database integration, Flask dashboard, Transactions page, and Analytics page will be included here.
 
 ## Internship
 
-Developed as part of my **SkillMe Remote Python Engineering Internship**.
+**Internship:** SkillMe Remote Python Engineering Internship
 
 **Project:** PyAnalytics – Local Automation & Data Processing Hub
 
-**GitHub:** https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics
-
-
-
-
-## Week 4 – Flask Web Dashboard
-
-### Features
-- Developed a web-based dashboard using Flask.
-- Integrated the existing SQLite database.
-- Displayed total expenses and category-wise summaries.
-- Added new expenses through a web form.
-- Implemented input validation and error messages.
-- Verified database persistence after refreshing the dashboard.
-
-### Automated Testing
-Created four automated tests using Python unittest:
-1. Dashboard loading.
-2. Adding a new expense.
-3. Missing field validation.
-4. Negative amount validation.
-
-All four tests passed successfully.
-
-### Technologies Used
-- Python
-- Flask
-- SQLite
-- HTML
-- CSS
-- unittest
+**GitHub Repository:** https://github.com/pavithrajagan2007-art/SkillMe_PyAnalytics

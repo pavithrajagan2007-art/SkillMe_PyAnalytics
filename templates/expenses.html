@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Expenses | PyAnalytics</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f5f7fb;
+            color: #1d2939;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .container { max-width: 1150px; margin: auto; }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: #4776e6;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        h1 { font-size: 27px; margin: 8px 0; }
+        p { color: #8290a3; font-size: 13px; }
+
+        a, button {
+            display: inline-block;
+            background: #4776e6;
+            color: white;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        a:hover, button:hover { opacity: .88; }
+
+        .back { background: #203651; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+            margin-bottom: 20px;
+        }
+
+        .stat, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #e9edf3;
+            box-shadow: 0 5px 20px #1f304b08;
+        }
+
+        .stat-label {
+            color: #8290a3;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 800;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .panel { margin-bottom: 20px; }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        input, select {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: 1px solid #e1e6ee;
+            border-radius: 8px;
+            background: #fbfcfe;
+            font-size: 12px;
+        }
+
+        .reset { background: #68778b; }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .table-heading h2 {
+            font-size: 15px;
+            margin: 0 0 5px;
+        }
+
+        .table-heading p { margin: 0; }
+
+        .export { background: #15966b; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th {
+            background: #f5f7fb;
+            color: #8290a3;
+            text-align: left;
+            font-size: 10px;
+            padding: 14px;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 12px;
+        }
+
+        .pill {
+            background: #edf2ff;
+            color: #4164bd;
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 10px;
+        }
+
+        .amount { font-weight: 800; white-space: nowrap; }
+        .empty { text-align: center; color: #8290a3; padding: 30px; }
+
+        .footer {
+            text-align: center;
+            color: #9aa5b4;
+            font-size: 10px;
+            padding: 15px;
+        }
+
+        @media(max-width: 600px) {
+            body { padding: 18px; }
+            h1 { font-size: 22px; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="top">
+        <div>
+            <div class="eyebrow">TRANSACTION MANAGEMENT</div>
+            <h1>All Expenses</h1>
+            <p>Search, filter and understand your spending.</p>
+        </div>
+
+        <a class="back" href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-label">FILTERED TOTAL SPENDING</div>
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(filtered_total) }}
+            </div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">MATCHING TRANSACTIONS</div>
+            <div class="stat-value">{{ expenses|length }}</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-title">Find Transactions</div>
+
+        <form method="GET" action="{{ url_for('expenses_page') }}">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search description..."
+                value="{{ search }}"
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for item in all_categories %}
+                    <option value="{{ item }}"
+                        {% if category == item %}selected{% endif %}>
+                        {{ item }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <input type="month" name="month" value="{{ month }}">
+
+            <button type="submit">Apply Filters</button>
+
+            <a class="reset" href="{{ url_for('expenses_page') }}">
+                Reset
+            </a>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="table-heading">
+            <div>
+                <h2>Transaction History</h2>
+                <p>Showing {{ expenses|length }} matching records</p>
+            </div>
+
+            <a class="export"
+               href="{{ url_for('export_expenses',
+                                search=search,
+                                category=category,
+                                month=month) }}">
+                ↓ Export CSV
+            </a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>CATEGORY</th>
+                        <th>DESCRIPTION</th>
+                        <th>AMOUNT</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense[1] }}</td>
+                        <td><span class="pill">{{ expense[2] }}</span></td>
+                        <td>{{ expense[3] }}</td>
+                        <td class="amount">
+                            ₹{{ "%.2f"|format(expense[4]) }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No matching expenses found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="footer">
+        PyAnalytics · Expense Intelligence · Python + Flask + SQLite
+    </div>
+
+</div>
+</body>
+</html>
